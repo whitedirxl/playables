@@ -1,0 +1,15 @@
+{
+  "title": "Frog Alchemist",
+  "tagline": "Line up 1-2-3 sequences to turn lead into gold",
+  "inspiredBy": "Gardenscapes / Homescapes match-3 + makeover loop",
+  "hook": "Line up 1 → 2 → 3 to make gold!",
+  "cta": "PLAY FREE",
+  "miniCta": "Install",
+  "endSub": "Help the frog brew a mountain of gold!",
+  "bg": "#1f1530",
+  "maxSeconds": 80,
+  "allowReplay": true,
+  "iosUrl": "https://apps.apple.com/app/id0000000000",
+  "androidUrl": "https://play.google.com/store/apps/details?id=com.yourstudio.game",
+  "fallbackUrl": "https://example.com"
+}

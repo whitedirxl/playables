@@ -1,0 +1,15 @@
+{
+  "title": "Alien Makeover",
+  "tagline": "Dress a clueless alien in the right order: socks before shoes!",
+  "inspiredBy": "Fishdom 'eat smaller fish to grow' ads (order puzzle)",
+  "hook": "Dress the alien for Earth!",
+  "cta": "PLAY FREE",
+  "miniCta": "Install",
+  "endSub": "Hundreds of outfits. One very confused alien.",
+  "bg": "#1d1640",
+  "maxSeconds": 75,
+  "allowReplay": true,
+  "iosUrl": "https://apps.apple.com/app/id0000000000",
+  "androidUrl": "https://play.google.com/store/apps/details?id=com.yourstudio.game",
+  "fallbackUrl": "https://example.com"
+}

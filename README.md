@@ -4,9 +4,9 @@ Three HTML5 playable ads in the style of Playrix's marketing. Each game builds t
 
 | Game | Files | Mechanic | Inspired by |
 |---|---|---|---|
-| **Power Climb** | `power-climb.game.js` + `.config.json` | Beat weaker monsters, grow stronger. In level 2 the x2 potion is a trap. | Fishdom eat-smaller-fish-to-grow ads |
-| **Bloom Valley** | `garden-match.game.js` + `.config.json` | Match-3 that restores a garden as you play | Gardenscapes / Homescapes core loop |
-| **Reef Rescue** | `pipe-flow.game.js` + `.config.json` | Rotate pipes before the fish runs out of oxygen | Fishdom "save the fish" mini-games |
+| **Frog Alchemist** | `alchemy-match.game.js` + `.config.json` | Match-3 where a match is a number SEQUENCE (1-2-3, 1-2-3-4, 1-2-3-4-5) in any row or column, either direction. Cleared runes become gold in the frog's cauldron. | Gardenscapes / Homescapes match-3 + makeover |
+| **Hungry Vampire** | `vampire-feast.game.js` + `.config.json` | Rotate pipes so sausages reach the plate and beer reaches the mug. The two routes must cross, so bridge pieces carry one over the other. Hunger timer. | Fishdom "save the fish" pipe mini-games |
+| **Alien Makeover** | `alien-style.game.js` + `.config.json` | Teleport around the Earth Mall putting clothes on in the right order (undies before pants, socks before shoes, shirt, tie, jacket). Wrong item ends up on its head. | Fishdom eat-to-grow ads (order puzzle) |
 
 All art is original and drawn in code. Keep Playrix's characters, names and logos out of it.
 
@@ -36,7 +36,7 @@ The build only picks up files named exactly `<slug>.game.js`. Stray files such a
 After a deploy:
 
 - `/` shows all games side by side, with an event log
-- `/power-climb/`, `/garden-match/` and `/pipe-flow/` are the playables
+- `/alchemy-match/`, `/vampire-feast/` and `/alien-style/` are the playables
 - `/downloads/<slug>.html` is the single file to upload to an ad network
 
 ## Run locally (optional)
@@ -51,7 +51,9 @@ With Node 18+: `npm run dev`, then open http://localhost:5173.
 
 ## Add a game or variant
 
-Copy a pair, for example `power-climb.game.js` → `power-climb-hard.game.js` and `power-climb.config.json` → `power-climb-hard.config.json`. Edit them and commit. The new game appears on the site automatically.
+Copy a pair, for example `alien-style.game.js` → `alien-style-v2.game.js` and `alien-style.config.json` → `alien-style-v2.config.json`. Edit them and commit. The new game appears on the site automatically.
 
-- In Power Climb, the levels are the `LEVELS` array at the top of the file: monsters, numbers and the winning order.
+- Alien Makeover: the `LEVELS`, `REQ` (what must go on first) and `FAIL_MSG` tables at the top of the file.
+- Frog Alchemist: `GOAL`, `MOVES` and `WEIGHTS` (how common each number is) at the top.
+- Hungry Vampire: `HUNGER_SECONDS` and the source/dish columns at the top.
 - Cheap variants worth A/B testing: the hook text, the time limit, the end-card copy, and the colours.

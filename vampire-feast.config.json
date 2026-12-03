@@ -1,0 +1,15 @@
+{
+  "title": "Hungry Vampire",
+  "tagline": "Route sausages to the plate and beer to the mug, before he gets hangry",
+  "inspiredBy": "Fishdom 'save the fish' pipe mini-games",
+  "hook": "Sausage → plate, beer → mug!",
+  "cta": "PLAY FREE",
+  "miniCta": "Install",
+  "endSub": "Count Snackula has a hundred more cravings!",
+  "bg": "#1a1026",
+  "maxSeconds": 70,
+  "allowReplay": true,
+  "iosUrl": "https://apps.apple.com/app/id0000000000",
+  "androidUrl": "https://play.google.com/store/apps/details?id=com.yourstudio.game",
+  "fallbackUrl": "https://example.com"
+}
