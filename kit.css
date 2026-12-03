@@ -1,0 +1,82 @@
+html, body {
+  margin: 0; height: 100%; overflow: hidden; background: #111;
+  touch-action: none; -webkit-user-select: none; user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  font-family: "Trebuchet MS", "Arial Rounded MT Bold", system-ui, sans-serif;
+}
+#game { position: fixed; left: 0; top: 0; display: block; }
+#stage {
+  position: fixed; left: 0; top: 0; width: 540px; height: 960px;
+  transform-origin: 0 0; pointer-events: none;
+}
+.hidden { display: none !important; }
+
+#hook {
+  position: absolute; left: 24px; right: 24px; top: 58px;
+  text-align: center; font-size: 32px; font-weight: 900; line-height: 1.1;
+  color: #fff; letter-spacing: .3px;
+  text-shadow: 0 3px 0 rgba(0,0,0,.35), 0 0 14px rgba(0,0,0,.3);
+}
+#hook.pop { animation: pk-pop .45s ease-out; }
+
+#mini-cta {
+  position: absolute; right: 12px; top: 10px; pointer-events: auto;
+  border: 0; border-radius: 18px; padding: 8px 16px;
+  font-family: inherit; font-weight: 900; font-size: 17px; line-height: 1; color: #fff;
+  background: linear-gradient(#4cd964, #22a447);
+  box-shadow: 0 3px 0 #17803a, 0 4px 10px rgba(0,0,0,.25);
+  cursor: pointer;
+}
+
+.btn {
+  border: 0; cursor: pointer; pointer-events: auto; font-family: inherit;
+  font-weight: 900; color: #fff; border-radius: 22px;
+  background: linear-gradient(#ffb13b, #ff7a00);
+  box-shadow: 0 6px 0 #c25400, 0 10px 18px rgba(0,0,0,.3);
+  text-shadow: 0 2px 0 rgba(0,0,0,.25);
+}
+.btn:active { transform: translateY(3px); box-shadow: 0 3px 0 #c25400; }
+
+#retry {
+  position: absolute; inset: -1500px; text-align: center; pointer-events: auto;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  background: rgba(10, 6, 20, .45); animation: pk-fade .3s ease-out;
+}
+#retry > * { animation: pk-pop .45s ease-out; }
+#retry .retry-title {
+  font-size: 46px; font-weight: 900; color: #fff;
+  text-shadow: 0 4px 0 #a0001b, 0 0 18px rgba(0,0,0,.4); margin-bottom: 26px;
+}
+#retry .retry-btn { font-size: 30px; padding: 18px 44px; }
+
+/* Overlays extend far past the 540x960 stage (symmetric, so content stays centred)
+   to dim the letterbox area on very tall / wide screens too. */
+#endcard {
+  position: absolute; inset: -1500px; pointer-events: auto; cursor: pointer;
+  background: rgba(10, 16, 40, .72);
+  display: flex; align-items: center; justify-content: center;
+  animation: pk-fade .3s ease-out;
+}
+.ec-panel {
+  width: 430px; padding: 34px 26px 26px; border-radius: 34px; text-align: center;
+  background: linear-gradient(#fff8e8, #ffe2b0);
+  box-shadow: 0 10px 0 #d99a4a, 0 24px 60px rgba(0,0,0,.45);
+  animation: pk-pop .5s cubic-bezier(.2,1.6,.4,1);
+}
+#ec-icon { width: 150px; height: 150px; border-radius: 34px; box-shadow: 0 6px 16px rgba(0,0,0,.25); }
+.ec-title { margin-top: 16px; font-size: 38px; font-weight: 900; color: #5a2d0c; }
+.ec-stars { margin-top: 4px; font-size: 28px; color: #ffb400; letter-spacing: 3px; text-shadow: 0 2px 0 #c98200; }
+.ec-sub { margin: 10px 6px 22px; font-size: 22px; font-weight: 700; color: #7a4a22; }
+.ec-cta {
+  width: 100%; font-size: 36px; padding: 22px 0;
+  background: linear-gradient(#5fe36f, #23a842); box-shadow: 0 7px 0 #167a2f, 0 12px 20px rgba(0,0,0,.25);
+  animation: pk-pulse 1.1s ease-in-out infinite;
+}
+.ec-replay {
+  margin-top: 16px; border: 0; background: none; cursor: pointer; pointer-events: auto;
+  font-family: inherit; font-weight: 700; font-size: 19px; color: #9a6a3a; text-decoration: underline;
+}
+
+@keyframes pk-pop { 0% { transform: scale(.6); opacity: 0; } 70% { transform: scale(1.06); opacity: 1; } 100% { transform: scale(1); } }
+@keyframes pk-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes pk-pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.06); } }
