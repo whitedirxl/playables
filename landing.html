@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Playables — review build</title>
+<style>
+  :root { --bg: #0f1020; --panel: #1a1c33; --ink: #f2f3ff; --mute: #9aa0c8; --accent: #ffb13b; --ok: #4cd964; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: radial-gradient(1200px 600px at 50% -10%, #2b2f63, var(--bg)); color: var(--ink);
+    font-family: ui-rounded, "SF Pro Rounded", "Trebuchet MS", system-ui, sans-serif; min-height: 100vh; }
+  header { padding: 40px 24px 8px; text-align: center; }
+  h1 { margin: 0; font-size: 34px; letter-spacing: .3px; }
+  header p { color: var(--mute); margin: 8px 0 0; }
+  .grid { display: flex; flex-wrap: wrap; gap: 36px; justify-content: center; padding: 32px 20px; }
+  .card { width: 340px; }
+  .phone { width: 340px; height: 640px; border-radius: 42px; background: #000; padding: 12px;
+    box-shadow: 0 0 0 2px #3a3e70, 0 30px 60px rgba(0,0,0,.5); position: relative; }
+  .phone iframe { width: 100%; height: 100%; border: 0; border-radius: 32px; background: #111; }
+  .meta { padding: 16px 6px 0; }
+  .meta h2 { margin: 0; font-size: 22px; }
+  .meta .tag { color: var(--mute); font-size: 14px; margin-top: 4px; }
+  .meta .insp { color: var(--accent); font-size: 13px; margin-top: 6px; }
+  .row { display: flex; gap: 8px; margin-top: 12px; flex-wrap: wrap; }
+  .row a, .row button { flex: 1; text-align: center; text-decoration: none; color: var(--ink); background: var(--panel);
+    border: 1px solid #2f3363; border-radius: 12px; padding: 10px 8px; font: inherit; font-size: 14px; cursor: pointer; }
+  .row a:hover, .row button:hover { border-color: var(--accent); }
+  .size { font-size: 12px; color: var(--mute); margin-top: 8px; }
+  #log { max-width: 1120px; margin: 0 auto 60px; background: var(--panel); border-radius: 16px; padding: 16px 20px;
+    font: 13px/1.6 ui-monospace, Menlo, monospace; color: var(--mute); max-height: 240px; overflow: auto; }
+  #log b { color: var(--ok); font-weight: 600; }
+  #log h3 { margin: 0 0 8px; font: 600 14px system-ui; color: var(--ink); }
+</style>
+</head>
+<body>
+<header>
+  <h1>Playables</h1>
+  <p>Review build &middot; every game below is a single self-contained HTML file, ready for ad networks.</p>
+</header>
+<main class="grid" id="grid"></main>
+<section id="log"><h3>Event log (what an ad network / analytics would receive)</h3><div id="log-lines"></div></section>
+<script>
+  var GAMES = {{GAMES_JSON}};
+  var grid = document.getElementById('grid');
+  GAMES.forEach(function (g) {
+    var el = document.createElement('div');
+    el.className = 'card';
+    el.innerHTML =
+      '<div class="phone"><iframe title="' + g.title + '" src="/' + g.slug + '/" allow="autoplay"></iframe></div>' +
+      '<div class="meta"><h2>' + g.title + '</h2><div class="tag">' + (g.tagline || '') + '</div>' +
+      '<div class="insp">Inspired by: ' + (g.inspiredBy || '—') + '</div>' +
+      '<div class="row"><button type="button" data-reload>Restart</button>' +
+      '<a href="/' + g.slug + '/" target="_blank" rel="noopener">Full screen</a>' +
+      '<a href="/downloads/' + g.slug + '.html" download>Download .html</a></div>' +
+      '<div class="size">' + (g.bytes / 1024).toFixed(1) + ' KB single file</div></div>';
+    el.querySelector('[data-reload]').onclick = function () { var f = el.querySelector('iframe'); f.src = f.src; };
+    grid.appendChild(el);
+  });
+  var lines = document.getElementById('log-lines');
+  window.addEventListener('message', function (e) {
+    var d = e.data; if (!d || d.source !== 'playable') return;
+    var div = document.createElement('div');
+    div.innerHTML = '[' + new Date().toLocaleTimeString() + '] ' + d.game + ' &rarr; <b>' + d.event + '</b> ' +
+      (d.data ? JSON.stringify(d.data) : '') + ' <span style="opacity:.6">@' + d.t + 's</span>';
+    lines.prepend(div);
+  });
+</script>
+</body>
+</html>

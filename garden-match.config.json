@@ -1,0 +1,15 @@
+{
+  "title": "Bloom Valley",
+  "tagline": "Match-3 that restores a garden as you play",
+  "inspiredBy": "Gardenscapes / Homescapes core loop (match-3 + makeover)",
+  "hook": "Match flowers to fix the garden!",
+  "cta": "PLAY FREE",
+  "miniCta": "Install",
+  "endSub": "Restore your dream garden, one match at a time!",
+  "bg": "#2c5f3a",
+  "maxSeconds": 75,
+  "allowReplay": true,
+  "iosUrl": "https://apps.apple.com/app/id0000000000",
+  "androidUrl": "https://play.google.com/store/apps/details?id=com.yourstudio.game",
+  "fallbackUrl": "https://example.com"
+}

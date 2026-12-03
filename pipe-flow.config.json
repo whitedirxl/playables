@@ -1,0 +1,15 @@
+{
+  "title": "Reef Rescue",
+  "tagline": "Rotate-the-pipes rescue against an oxygen timer",
+  "inspiredBy": "Fishdom 'save the fish' pipe mini-games",
+  "hook": "Connect the pipes!",
+  "cta": "PLAY FREE",
+  "miniCta": "Install",
+  "endSub": "Build a dream aquarium and rescue every fish!",
+  "bg": "#06294a",
+  "maxSeconds": 60,
+  "allowReplay": true,
+  "iosUrl": "https://apps.apple.com/app/id0000000000",
+  "androidUrl": "https://play.google.com/store/apps/details?id=com.yourstudio.game",
+  "fallbackUrl": "https://example.com"
+}

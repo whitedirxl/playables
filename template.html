@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="ad.size" content="width=320,height=480">
+<title>{{TITLE}}</title>
+<style>{{CSS}}</style>
+</head>
+<body>
+<canvas id="game"></canvas>
+<div id="stage">
+  <div id="hook"></div>
+  <button id="mini-cta" type="button"></button>
+  <div id="retry" class="hidden">
+    <div class="retry-title"></div>
+    <button type="button" class="btn retry-btn">Try again</button>
+  </div>
+  <div id="endcard" class="hidden">
+    <div class="ec-panel">
+      <canvas id="ec-icon" width="240" height="240"></canvas>
+      <div class="ec-title"></div>
+      <div class="ec-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+      <div class="ec-sub"></div>
+      <button type="button" class="btn ec-cta"></button>
+      <button type="button" class="ec-replay">Replay</button>
+    </div>
+  </div>
+</div>
+<script>window.PLAYABLE_CONFIG = {{CONFIG}};</script>
+<script>{{KIT}}</script>
+<script>{{GAME}}</script>
+</body>
+</html>

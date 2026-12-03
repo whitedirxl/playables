@@ -1,111 +1,57 @@
 # Playables
 
-Three HTML5 playable ads in the style of Playrix's marketing: short, tactile, and built to end on a store button. Each game builds to **one self-contained HTML file** (no external requests, ~40 KB), which is the format ad networks want. The repo deploys to **Vercel** as a review site where you can play all three side by side.
+Three HTML5 playable ads in the style of Playrix's marketing. Each game builds to **one self-contained HTML file** (~40 KB, no external requests), which is the format ad networks want. The repo deploys to **Vercel** as a review site.
 
-| Game | Mechanic | Inspired by | What makes it grab attention |
+| Game | Files | Mechanic | Inspired by |
 |---|---|---|---|
-| **Power Climb** (`power-climb`) | Beat weaker, grow stronger | Fishdom eat-smaller-fish-to-grow ads | Numbers climb fast. In level 2 the shiny x2 potion is the trap: drink it first and you can't beat the dragon. |
-| **Bloom Valley** (`garden-match`) | Match-3 + makeover | Gardenscapes / Homescapes core loop | Every flower you match clears a weed and brings colour back to the garden. Includes rockets, bombs and combos. |
-| **Reef Rescue** (`pipe-flow`) | Rotate the pipes | Fishdom "save the fish" mini-games | A draining oxygen meter and a gasping fish. A new solvable puzzle is generated on every load. |
+| **Power Climb** | `power-climb.game.js` + `.config.json` | Beat weaker monsters, grow stronger. In level 2 the x2 potion is a trap. | Fishdom eat-smaller-fish-to-grow ads |
+| **Bloom Valley** | `garden-match.game.js` + `.config.json` | Match-3 that restores a garden as you play | Gardenscapes / Homescapes core loop |
+| **Reef Rescue** | `pipe-flow.game.js` + `.config.json` | Rotate pipes before the fish runs out of oxygen | Fishdom "save the fish" mini-games |
 
-> **Copying vs. inspiration:** game *mechanics* aren't protected, but Playrix's characters, art, names and logos are. All the art here is original and drawn in code. Keep it that way: no Austin the butler, no "-scapes" names. Also note that the UK ASA banned some Playrix ads in 2020 because they didn't represent the real game. If you run these as ads, the advertised mechanic should exist in the game you're promoting.
+All art is original and drawn in code. Keep Playrix's characters, names and logos out of it.
 
----
+## Flat layout (no folders)
 
-## 1. Run it locally
-
-You need **Node 18 or newer** ([nodejs.org](https://nodejs.org)). There are no npm dependencies.
-
-```bash
-npm run dev        # builds, serves http://localhost:5173, rebuilds on save
-npm run build      # one-off build into dist/
-```
-
-Open http://localhost:5173 to see all three games in phone frames, plus an event log showing what each game reports (`start`, `first_interaction`, `win`, `fail`, `end_card`, `cta_click`).
-
-## 2. Project layout
+Every file sits at the top level, so the whole project can be uploaded through GitHub's web page, which drops folders.
 
 ```
-src/
-  kit/kit.js, kit.css      shared runtime: scaling, input, loop, MRAID/Meta/Google CTA,
-                           tutorial hand, confetti, SFX, retry + end card, tracking
-  template.html            single-file wrapper that everything is inlined into
-  games/<slug>/game.js     the game
-  games/<slug>/config.json title, hook text, CTA, store URLs, time limit
-  landing/index.html       review page (the site root on Vercel)
-scripts/build.mjs          inlines kit + game into dist/<slug>/index.html and checks size/external links
-scripts/dev.mjs            local server with rebuild on save
-vercel.json                tells Vercel: run `npm run build`, serve `dist/`
+build.mjs        builds every game into dist/
+dev.mjs          local server with rebuild on save
+kit.js, kit.css  shared runtime (scaling, input, CTA/MRAID, tutorial hand, end card, tracking)
+template.html    single-file wrapper everything is inlined into
+landing.html     review page (the site root on Vercel)
+<slug>.game.js   a game
+<slug>.config.json  its title, hook text, CTA, store URLs, time limit
+package.json, vercel.json
 ```
 
-After building:
+The build only picks up files named exactly `<slug>.game.js`. Stray files such as `game (1).js` or `config (2).json` are ignored, and you can delete them whenever you like.
 
-- `dist/<slug>/index.html` is the playable, served at `https://your-site.vercel.app/<slug>/`
-- `dist/downloads/<slug>.html` is the same file with a friendly name, ready to upload to an ad network
+## Deploy
 
-## 3. Put it on GitHub
+1. **GitHub:** in the repo click **Add file → Upload files**, select every file in this folder, drag them in, and click **Commit changes**. Files with the same name (such as `package.json`) are replaced.
+2. **Vercel:** **Add New → Project**, import the repo, set Framework Preset to **Other**, and click **Deploy**. `vercel.json` sets the build for you (`npm run build` → `dist/`).
+3. Every later commit redeploys automatically.
 
-1. Go to https://github.com/new and create an **empty** repo (for example `playables`). Don't add a README, .gitignore or license, since this repo already has them.
-2. In this folder, run:
+After a deploy:
 
-```bash
-git init                          # skip if the folder already has .git
-git add .
-git commit -m "Initial playables"
-git branch -M main
-git remote add origin https://github.com/<you>/playables.git
-git push -u origin main
-```
+- `/` shows all games side by side, with an event log
+- `/power-climb/`, `/garden-match/` and `/pipe-flow/` are the playables
+- `/downloads/<slug>.html` is the single file to upload to an ad network
 
-If you'd rather not use the terminal, open the folder in **GitHub Desktop**, choose "Publish repository", and you're done.
+## Run locally (optional)
 
-## 4. Deploy on Vercel
+With Node 18+: `npm run dev`, then open http://localhost:5173.
 
-1. Sign in at https://vercel.com with your GitHub account.
-2. Click **Add New → Project**, find the `playables` repo and click **Import**.
-3. Set **Framework Preset** to **Other**. Leave Build Command, Output Directory and Install Command empty, because `vercel.json` already sets them.
-4. Click **Deploy**. In about 30 seconds you'll get a URL like `playables-xyz.vercel.app`.
+## Before running real ads
 
-From then on, deploys happen automatically:
+- In each `<slug>.config.json`, replace `iosUrl` and `androidUrl` with your real store links.
+- Test on a real iPhone and Android phone, in portrait and landscape.
+- Run each file through the ad network's own preview tool. The kit already handles MRAID (`mraid.open`), Meta (`FbPlayableAd.onCTAClick`) and Google (`ExitApi.exit`). Meta's limit is 2 MB; most networks allow 5 MB.
 
-- A push to `main` updates the **production** URL.
-- A push to any other branch, or a pull request, gets its own **preview URL**. Send that link to whoever reviews the creative.
+## Add a game or variant
 
-## 5. Production workflow
+Copy a pair, for example `power-climb.game.js` → `power-climb-hard.game.js` and `power-climb.config.json` → `power-climb-hard.config.json`. Edit them and commit. The new game appears on the site automatically.
 
-1. **Branch per creative or variant:** `git checkout -b power-climb/harder-dragon`
-2. Make the change and play it with `npm run dev`.
-3. Push the branch and open a PR. Vercel adds a preview link to the PR. Test it on a real phone (iOS Safari and Android Chrome).
-4. Merge to `main`. Production updates.
-5. Download `/downloads/<slug>.html` from the site and upload it to the ad network.
-
-### QA checklist (each playable, before upload)
-- [ ] Plays in portrait **and** landscape (letterboxing works; nothing important gets cut off)
-- [ ] The tutorial hand appears in the first second; the first tap does something satisfying
-- [ ] Win path, fail path and the timeout (`maxSeconds`) all reach the end card
-- [ ] The CTA opens the right store on iOS and on Android (set `iosUrl` / `androidUrl` in `config.json`)
-- [ ] No console errors; the file is under the network's size limit (the build warns at 2 MB and fails at 5 MB)
-- [ ] Tested in the network's own preview tool (they all have one)
-
-### Ad-network notes
-The kit already handles the common hooks:
-
-- **MRAID** (AppLovin, Unity, ironSource, Mintegral, Vungle/Liftoff and others): waits for `ready` and viewability, pauses when the ad is hidden, and opens the store with `mraid.open()`.
-- **Meta**: calls `FbPlayableAd.onCTAClick()` when it's present. Meta needs a single HTML file under 2 MB.
-- **Google Ads**: calls `ExitApi.exit()` when it's present.
-
-Each network has its own extras (for example, some need a specific wrapper, a `dapi` integration, or a zip). Check the current spec for each network before your first upload, because these change often.
-
-## 6. Make a new game or variant
-
-1. Copy a folder: `cp -r src/games/pipe-flow src/games/pipe-flow-hard`
-2. Edit `config.json` (title, hook, store URLs) and adjust `game.js` (for example, raise `O2_SECONDS` difficulty or change the level layout).
-3. `npm run build`. Any folder with a `config.json` and a `game.js` gets built and added to the landing page automatically.
-
-Cheap variants worth A/B testing: the hook text, the time limit, the fail-first vs. win-first flow, the end-card copy, and the colour palette.
-
-## 7. Where to take it next
-- **Real art:** swap the canvas-drawn shapes for your game's sprites. Inline them as base64 or WebP data URIs so the file stays self-contained, and watch the size budget.
-- **Analytics:** `PK.track()` already posts every event to the parent window. Wire it to your MMP or ad-network events.
-- **Localisation:** move the `hook` / `endSub` / `cta` strings into per-language configs and build one file per language.
-- **Levels:** Power Climb's levels are the `LEVELS` array at the top of `power-climb/game.js` (monsters, numbers, winning order), so a new tower is a quick edit.
+- In Power Climb, the levels are the `LEVELS` array at the top of the file: monsters, numbers and the winning order.
+- Cheap variants worth A/B testing: the hook text, the time limit, the end-card copy, and the colours.
